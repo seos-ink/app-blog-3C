@@ -435,7 +435,7 @@ $niveis = $stmtLevel->fetchAll(PDO::FETCH_ASSOC);
                                             <span class="input-group-text">
                                                 <i class="bi bi-telephone"></i>
                                             </span>
-                                            <input type="text" name="telefone" class="form-control"
+                                            <input type="text" name="phone" class="form-control"
                                                 value="<?= htmlspecialchars($usuario['phone']) ?>"
                                                 placeholder="(00) 00000-0000">
                                         </div>
@@ -470,7 +470,7 @@ $niveis = $stmtLevel->fetchAll(PDO::FETCH_ASSOC);
                                                 <i class="bi bi-key"></i>
                                             </span>
 
-                                            <input type="password" name="pass" class="form-control"
+                                            <input type="password" name="password" class="form-control"
                                                 placeholder="Nova senha">
 
                                         </div>
