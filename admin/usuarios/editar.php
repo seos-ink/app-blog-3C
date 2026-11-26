@@ -480,7 +480,7 @@ $niveis = $stmtLevel->fetchAll(PDO::FETCH_ASSOC);
                                     </div>
                                 </div>
 
-                                <div class="col-md-6">
+                                <!-- <div class="col-md-6">
                                     <div class="campo">
                                         <label class="form-label">
                                             Confirmar nova senha
@@ -495,7 +495,7 @@ $niveis = $stmtLevel->fetchAll(PDO::FETCH_ASSOC);
                                                 placeholder="Confirme a nova senha">
                                         </div>
                                     </div>
-                                </div>
+                                </div> -->
                             </div>
 
 
@@ -523,7 +523,7 @@ $niveis = $stmtLevel->fetchAll(PDO::FETCH_ASSOC);
                                         <label class="form-label">
                                             Nível de acesso
                                         </label>
-                                        <select name="level" class="form-select" required>
+                                        <select name="id_level_users" class="form-select" required>
 
                                             <?php foreach ($niveis as $nivel): ?>
                                                 <option value="<?= htmlspecialchars($nivel['id']) ?>"

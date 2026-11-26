@@ -1,5 +1,9 @@
 <?php
 require_once '../../conn/conect.php';
+if (!isset($_SESSION['id_level_users']) || $_SESSION['id_level_users'] != 4) {
+    header('Location: index.php?error=unauthorized');
+}
+
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if ($id) {
     $stmt = $pdo->prepare("DELETE FROM blogs WHERE id = :id");

@@ -2,16 +2,14 @@
 require_once '../../conn/conect.php';
 $post = filter_input_array(INPUT_POST);
 
-// Validação do ID e dos campos obrigatórios do usuário
 if (empty($post['id']) || empty($post['name']) || empty($post['email'])) {
     header('LOCATION: editar.php?id=' . ($post['id'] ?? '') . '&errornull=True');
     exit;
 }
 
 $id = $post['id'];
-unset($post['id']); // Remove o id para não entrar nos SETs dinâmicos
+unset($post['id']); 
 
-// Tratamento de senha (se não enviou senha nova, remove do $post para não sobrescrever a hash atual)
 if (empty($post['password'])) {
     unset($post['password']);
 } else {
@@ -19,13 +17,13 @@ if (empty($post['password'])) {
 }
 
 
-var_dump($post); // Debugging line to check the contents of $post
+var_dump($post);
 
 
 // Ternária para o campo status
 $post['status'] = isset($post['status']) ? 1 : 0;
 
-// Slug - Gerado a partir do nome do usuário com verificação de unicidade ignorando o próprio id
+
 $slugBase = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $post['name']));
 $slug = trim($slugBase, '-');
 
