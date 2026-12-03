@@ -1,46 +1,51 @@
 <?php
 session_start();
-// Essa validação é quando acessa a url diretamente: localhost/app-login/logar.php
-if (empty($_POST)) {
-    echo "Acesso Restrito";
-    die();
+require_once '../conn/conect.php';
+
+$login_error = isset($_SESSION['login_error']) ? $_SESSION['login_error'] : "";
+if (isset($_GET['error'])) {
+$login_error = "E-mail ou senha incorretos, ou conta inativa.";
 }
+unset($_SESSION['login_error']);
 
-include_once '../conn/conect.php';
-$post = filter_input_array(INPUT_POST, FILTER_DEFAULT);
-// echo '<pre>';
-// var_dump($post);
-// echo '</pre>';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+$email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
+$pass = md5($_POST['password']); 
 
-// echo $post['email'] . '<br>';
-// echo $post['password'] . '<br>';
+$stmt = $pdo->prepare("
+SELECT u.*, l.name AS level_name, l.level AS level_value
+FROM users u
+INNER JOIN level_users l ON u.id_level_users = l.id
+WHERE u.email = ? AND u.password = ? AND u.status = 1
+");
+$stmt->execute([$email, $pass]);
+$user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if (isset($post['email']) && isset($post['password'])) { // isset -> Verifica se a variável existe
-    // Tratamento do login e senha trim (remove espaços ante e depois), strtolower(converte para minúsculo)
-    $post['email'] = trim(strtolower($post['email']));
-    $post['password'] = md5($post['password']);
+if ($user) {
+$_SESSION['id'] = $user['id'];
+// $_SESSION['usuario_id']= $user['id']; 
+$_SESSION['name'] = $user['name']; 
+// // $_SESSION['user_name']= $user['name'];
+// $_SESSION['role_name']= $user['level_name']; 
+$_SESSION['email']= $user['email'];
 
-    if (empty($post['email']) || empty($post['password'])) { // empty -> Verifica se a variável está vazia
-        echo 'Preencha todos os campos!';
-    } else {
-        try {
-            // Verificação com o Banco de Dados
-            $sth = $pdo->prepare('SELECT * FROM users WHERE email = :email AND password = :password');
-            $sth->bindParam(':email', $post['email']);
-            $sth->bindParam(':password', $post['password']);
-            $sth->execute();
-            if ($sth->rowCount() > 0) {
-                $_SESSION['email'] = $post['email'];
-                header('Location: home.php');
-            } else {
-                if (isset($_SESSION['email'])) {
-                    unset($_SESSION['email']);
-                }
-                header('Location: index.php?error=true');
-            }
-        } catch (PDOException $e) {
-            echo 'Erro: ' . $e->getMessage();
-        }
-    }
+$_SESSION['user_level']= $user['id_level_users'];
+
+$_SESSION['permissoes'] = ['cadastrar' => 1, 'editar' => 1, 'visualizar' => 1, 'excluir' => 1];
+
+$nivel_usuario = strtolower($user['level_name']);
+
+if ($nivel_usuario === 'admin' || $nivel_usuario === 'super-admin' || $nivel_usuario === 'editor') {
+header('Location: ./home.php');
+exit;
+} else {
+header('Location: ./home.php');
+exit;
+}
+} else {
+$_SESSION['login_error'] = "E-mail ou senha incorretos, ou conta inativa.";
+header('Location: index.php?error=true');
+exit;
+}
 }
 ?>
