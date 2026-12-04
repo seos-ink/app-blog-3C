@@ -14,6 +14,19 @@
                     <a class="nav-link" href="loja.php">Loja</a>
                 </li>
             </ul>
+            <ul class="navbar-nav ms-auto">
+                <?php if (isset($_SESSION['user_site'])): ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="users/my_comments.php">Minha Conta</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-danger" href="users/logout.php">Sair</a>
+                    </li>
+                <?php else: ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="users/index.php">Login</a>
+                    </li>
+                <?php endif; ?>
         </div>
     </div>
 </nav>
